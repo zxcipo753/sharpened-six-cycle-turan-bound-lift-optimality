@@ -1,0 +1,1028 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The Turán number of the hexagon and optimality of partial duplication},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\D}{\mathcal D}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=9000
+\widowpenalty=9000
+\title{The Tur\'an number of the hexagon and\\ optimality of partial duplication}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove $\ex(n,C_6)\le C_*n^{4/3}+O(n)$ with
+$C_*=0.58654261586127220712\ldots$. A single orientation controls
+three-edge walks for every symmetric choice of endpoint weights.
+We choose the weights using the incoming edge fractions at both
+endpoints and certify a local inequality by exact arithmetic.
+We also prove that the partial duplication construction of F\"uredi,
+Naor and Verstra\"ete is asymptotically optimal among $C_6$-free
+graphs mapping surjectively onto a uniformly asymptotically
+$N^{1/3}$-regular, $N$-vertex base without triangles, squares or
+hexagons, for orders up to $9N$. A second-moment condition on the
+fiber sizes allows any bounded order ratio.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\ex(n,C_6)$ be the maximum number of edges of a simple undirected
+graph on $n$ vertices with no cycle of length six. Chords are allowed
+in a forbidden copy. Write $a_n=\ex(n,C_6)/n^{4/3}$. F\"uredi, Naor
+and Verstra\"ete~\cite{FNV} showed that $\limsup a_n$ exceeds $1/2$.
+By duplicating some vertices of a polarity graph they obtained the
+lower bound
+\[
+ L_*=\frac{3(\sqrt5-2)}{(\sqrt5-1)^{4/3}}=0.533869602182\ldots
+\]
+along an infinite sequence of orders. Their upper bound had leading
+coefficient $0.627110\ldots$. In September 2026, Das, Islam, Mohapatra
+and Sen~\cite[Theorem~1.1]{DIMS} reduced it to the unique
+$\alpha\in(1/2,2/3)$ satisfying
+\[
+ 4\alpha^3(3/2)^{1-1/(2\alpha)}=1,\qquad
+ \alpha=0.614314427366\ldots .
+\]
+
+\begin{theorem}\label{thm:upper}
+There is an absolute constant $K$ such that for every positive integer $n$,
+\[
+ \ex(n,C_6)\le C_*n^{4/3}+Kn,\qquad
+ C_*=\frac{5000000000}{5370117243}\sqrt[3]{\Gamma/4},
+\]
+where $\Gamma$ is specified in \eqref{eq:gamma}. In particular,
+\[
+ 0.58654261586127220712<C_*<0.58654261586127220713.
+\]
+\end{theorem}
+
+Two December papers of the Unknowns project use endpoint weights.
+The first~\cite{Weighted} obtains $0.598822$ by weighting paths
+according to the imbalance of the orientations at their ends.
+The second~\cite{Degree} retains truncated degrees in the local
+inequality and gives $0.59n^{4/3}+21000n$. Our coefficient is
+smaller than $0.59$ by about $0.003457$. Relative to the September
+bound, $\alpha-C_*\approx0.027772$, or $34.52\%$ of $\alpha-L_*$.
+
+Can one improve the lower bound by allowing arbitrary numbers of
+copies and arbitrary edge choices between them?
+
+Call a sequence of base graphs $G_N$ \emph{admissible} if
+$|V(G_N)|=N\to\infty$, each $G_N$ contains no $C_3,C_4,C_6$, and
+\[
+ \max_{i\in V(G_N)}|d_{G_N}(i)/N^{1/3}-1|\longrightarrow0 .
+\]
+Here and below a \emph{lift} means a simple graph $H$ with a
+vertex-surjective homomorphism $\varphi:H\to G_N$. Thus its fibers
+are nonempty independent sets of sizes $s_i=|\varphi^{-1}(i)|$.
+Over each base edge any bipartite graph is allowed, even the empty
+graph. We impose no local bijectivity condition.
+
+\begin{theorem}\label{thm:lift}
+Let $H$ be a $C_6$-free lift of order $n$ over an admissible sequence.
+Then
+\[
+ e(H)\le (L_*+o(1))n^{4/3}
+\]
+under either of the following hypotheses.
+\begin{enumerate}
+\item[(i)] $N\le n\le9N$,
+\item[(ii)] $n=O(N)$ and $\sum_i s_i^2=o(N^{4/3})$.
+\end{enumerate}
+For every admissible sequence there are lifts satisfying both
+hypotheses with $n/N\to\sqrt5-1$ and $e(H)/n^{4/3}\to L_*$.
+\end{theorem}
+
+F\"uredi, Naor and Verstra\"ete~\cite[Sections~2 and~10]{FNV}
+gave the attaining construction and analyzed the freedom to choose
+the duplicated set and orientation on their polarity graphs.
+Theorem~\ref{thm:lift} allows unbounded individual fibers. We do
+not claim that nine is the largest possible ratio. For general
+graphs we obtain
+\[
+ L_*\le\limsup_{n\to\infty} a_n\le C_* .
+\]
+Both convergence of $a_n$ and the exact value of its limsup remain open.
+
+\subsection*{Two uses of common neighbors}
+
+The paths $abcd$ and $abgd$ share their endpoints. When $c,g$ have
+many common neighbors, orienting edges towards these neighbors lets
+us recognize the two paths that must share an endpoint allowance.
+Combining the orientation idea of \cite[Lemma~8.4]{FNV} with the
+forward path count of \cite[Lemma~3(c)]{DIMS}, we obtain an inequality
+valid for all endpoint weights at once. Thus the weights may depend
+on the orientation.
+
+An incoming fraction of $1/2$ and an equal mixture of sources and
+sinks have the same mean. A second coordinate separates them.
+Section~\ref{sec:weight} optimizes the local comparison with fixed
+data and the total label masses separately. Joint attainment and
+global optimality over endpoint weights remain open.
+
+Under (ii), after a small deletion, large codegrees force the edges
+between two fibers to form disjoint edges and two-edge stars.
+Mixing on the base then reduces the problem to optimizing the
+distribution of fiber sizes.
+
+\section{Counting walks with prescribed endpoint weights}\label{sec:count}
+
+Write $m=e(G)$, $d_v=|N(v)|$ and $\Delta=\max_v d_v$ for a
+$C_6$-free graph $G$. A pair of distinct vertices $u,v$ is
+\emph{heavy} if $S_{uv}=N(u)\cap N(v)$ has size at least four.
+It requests the arrows from both $u$ and $v$ to every member of
+$S_{uv}$. A request is unopposed if the reverse arrow is not
+requested. Honor all unopposed requests, orienting the remaining
+edges arbitrarily.
+
+For $v\to w$ and $i\in N(v)$ put $\rho(v;i,w)=1$ if there is a
+heavy pair $v,v'$ with $i,w\in S_{vv'}$ for which all requests
+from $v,v'$ to $i,w$ are unopposed. Otherwise put $\rho(v;i,w)=0$.
+We allow $i=w$. For a symmetric matrix $W$ indexed by the vertices put
+\begin{align*}
+ T(W)&=\sum_{v\to w}\ \sum_{i\in N(v),\,j\in N(w)}
+             (1+\one_{i\to v})W_{ij},\\
+ T^+(W)&=\sum_{v\to w}\ \sum_{i\in N(v),\,j\in N(w)}
+             (2-\rho(v;i,w))W_{ij}.
+\end{align*}
+With all weights equal to one, the simple paths in $T$ give exactly
+the path count plus the forward path count of \cite[Lemma~3(c)]{DIMS}.
+In $T^+$ two outgoing arrows requested by different partners receive
+the full charge even when the path is not forward.
+
+\begin{lemma}\label{lem:walk}
+For this orientation, simultaneously for all symmetric $W$ with
+$0\le W_{ij}\le2$,
+\begin{equation}\label{eq:walk}
+ T(W)\le T^+(W)\le \sum_{i,j}W_{ij}+124\Delta m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first inequality follows from $\rho(v;i,w)=1\Rightarrow v\to i$.
+We first record three restrictions on requests and squares.
+
+\smallskip\noindent
+\emph{Uniqueness.} An arrow $u\to x$ can be requested with at most
+one partner. Given two partners $v,w$, choose
+$y\in S_{uv}\setminus\{x,w\}$ and $z\in S_{uw}\setminus\{x,v,y\}$.
+Then $uyvxwzu$ is a six-cycle. Counting the at most $2m$ requested
+directed incidences now gives
+\begin{equation}\label{eq:heavy}
+ \sum_{\{u,v\}\ \mathrm{heavy}} |S_{uv}|\le m .
+\end{equation}
+
+\smallskip\noindent
+\emph{Conflicts.} Suppose $u,v$ request $u\to x$ and $x,w$
+request $x\to u$. If $w\ne v$, choose $y\in S_{uv}\setminus\{x,w\}$
+and $z\in S_{xw}\setminus\{u,v,y\}$. This gives the six-cycle
+$uyvxzwu$. Thus $w=v$, so $v,x$ request $v\to u$. Uniqueness
+determines $x$ from this last incidence. A heavy pair has at most two
+common neighbors at which a conflict occurs, one for each end.
+
+\smallskip\noindent
+\emph{Light squares.} Call a square light if neither diagonal is heavy.
+For light squares $abcda$ through $ab$, the two-sets $\{c,d\}$
+intersect pairwise, since disjoint detours form a six-cycle.
+An intersecting family of two-sets has a common element or is
+contained in a triangle. Indeed, in the presence of $xy,xz$ the
+only edge avoiding $x$ is $yz$, which confines the family to these
+three vertices. A triangle gives at most six ordered pairs $(c,d)$.
+For a common element in the position $c$, the pair $a,c$ already
+has common neighbor $b$, leaving at most two choices for $d$.
+The same argument applies to the position $d$. Thus at most six
+light squares contain each edge, and there are at most $3m/2$ in all.
+
+\smallskip
+Compare any two distinct simple paths $abcd,aegd$ with the same ends.
+Their interiors intersect. In the following cases mark both paths,
+counting the union of marked paths without orientation.
+
+\begin{enumerate}
+\item If $b=g$ or $c=e$, both paths lie in the closed neighborhood
+of the shared internal vertex $v$. The graph on $N(v)$ has no path
+on five vertices, since $v$ would close a six-cycle. Hence
+$e(G[N(v)])\le3d_v/2$. To see this bound, delete vertices of degree
+at most one inductively. In each remaining component a longest path
+has $r\le4$ vertices and its ends have degree sum at least $4\ge r$.
+All their neighbors lie on the path. Among the $r-1$ successive
+positions some $j$ has the first end adjacent to position $j+1$
+and the last end adjacent to position $j$. The resulting cycle spans
+the component, since an outside neighbor would extend the path.
+The bound follows for components of order at most four.
+Enumerating paths as $avcd$ gives at most
+$\sum_v 2d_v e(G[N(v)])\le 6\Delta m$ marks.
+
+\item In the remaining cases reverse both paths if necessary so
+$b=e$. The paths extend the square $bcdgb$ at $b$. If $b,d$ is
+heavy, choose the extended end of this pair, the common neighbor
+on the path and the extending edge. By \eqref{eq:heavy} there
+are at most $2\Delta m$ such paths.
+
+\item If the square is light, there are four extension positions,
+two routes from each and at most $\Delta$ extending edges.
+This gives at most $12\Delta m$ paths.
+
+\item Otherwise $c,g$ is heavy. Mark the paths if either $b$ or
+$d$ is a conflicted common neighbor of $c,g$. There are at most
+$2\sum_{\{c,g\}\ \mathrm{heavy}}|S_{cg}|\le2m$ such squares with a
+specified heavy diagonal. Two extension positions and two routes
+give at most $8\Delta m$ paths.
+\end{enumerate}
+
+In a comparison involving an unmarked path $abcd$, the pair $c,g$
+therefore sends unopposed arrows to $b,d$ in the aligned description.
+The middle arrow is $c\to b$ and $\rho(c;d,b)=1$. Its charge is one.
+For fixed endpoints, order all paths from the same end. The interior
+pairs of the unmarked paths agree pairwise in one coordinate. Three
+distinct such pairs would agree in a common coordinate, since a
+third pair must agree with each of the first two. Their three other
+vertices would be pairwise heavy with the fixed internal vertex as
+a common neighbor. This contradicts uniqueness of the partner.
+
+Each unoriented simple path occurs once, in the direction of its
+middle edge. For distinct endpoints $i,j$, a sole path costs at most
+$2W_{ij}$, and in a multiple family all unmarked paths together cost
+at most $2W_{ij}$. This is covered by $W_{ij}+W_{ji}$.
+The marks cost at most $4(6+2+12+8)\Delta m$. A nonsimple walk
+has $i=w$, $j=v$ or $i=j$, giving at most $3\Delta$ choices per
+middle edge. Their cost is at most $12\Delta m$, as required.
+\end{proof}
+
+\section{Three labels for the endpoints}\label{sec:weight}
+
+For now assume that there are no isolated vertices. In the orientation
+of Lemma~\ref{lem:walk} let $t_v=d_v^-/d_v$ be the incoming fraction.
+Set
+\[
+ \tau=\frac6{13},\qquad
+ Z(t)=\left(1-2t,\min\left\{\frac t\tau,\frac{1-t}{1-\tau}\right\}\right),
+ \qquad z_v=Z(t_v).
+\]
+Let $\T$ be the closed triangle with ordered vertices
+$z^{(1)}=Z(0)$, $z^{(2)}=Z(\tau)$, $z^{(3)}=Z(1)$, called labels.
+Thus $Z(t)$ interpolates between adjacent labels. We will use
+\[
+ I_v=\frac1{d_v}\sum_{i\to v} z_i,\qquad
+ O_v=\frac1{d_v}\sum_{v\to i} z_i,\qquad a_v=I_v+O_v .
+\]
+Both sums have the same denominator. In particular
+$I_v\in t_v\T$ and $O_v\in(1-t_v)\T$.
+
+\subsection{A local comparison}
+
+For $x,y\in\T$ define a price $\pi(x)$ and a symmetric weight $W(x,y)$ by
+\begin{align}
+ \pi(x)&=d_0+d_1x_1+d_2x_2,\notag\\
+ W(x,y)&=w_0+\epsilon+w_1(x_1+y_1)+w_2(x_2+y_2)\notag\\
+       &\qquad{}+w_3x_1y_1+w_4(x_1y_2+x_2y_1)+w_5x_2y_2 .
+ \label{eq:kernel}
+\end{align}
+Here $d_0,d_1,d_2$ are scalar coefficients unrelated to vertex
+degrees. Appendix~\ref{app:data} gives the rational coefficients,
+and \eqref{eq:eps} below defines $\epsilon$. To illustrate the effect
+of the second coordinate, the label matrix
+$\W=(W(z^{(i)},z^{(j)}))_{i,j=1}^3$ is approximately
+\[
+ \begin{pmatrix}
+  1.122225&1.190490&1.522512\\
+  1.190490&0.671200&0.661935\\
+  1.522512&0.661935&0.003464
+ \end{pmatrix}.
+\]
+The largest weight goes to opposite extremes. The middle label
+has its own row, so its interaction with a sink can be set
+independently of the interaction between two sinks.
+
+Use $W_{ij}=W(z_i,z_j)$. For a middle arrow $v\to w$ abbreviate
+$(t_v,I_v,O_v,a_v)=(t,I,O,a)$ and $(t_w,a_w)=(u,y)$.
+The total weight of the choices at the tail, before applying $W$,
+is $d_v(1+t)$, and their weighted sum of scores is $d_v(2I+O)$.
+Separate affinity in \eqref{eq:kernel} gives
+\begin{equation}\label{eq:cost}
+ T(W)=\sum_{v\to w} d_vd_w C,\qquad
+ C=(1+t)W\left(\frac{2I+O}{1+t},y\right).
+\end{equation}
+
+We need to compare this expression with the number of arrows.
+A pointwise lower bound on $C$ alone loses the dependence between
+the incoming fraction at a vertex and the number of times it
+appears as a tail or a head. To retain this dependence, introduce
+\[
+ g=(t,\,Z(u)-a,\,(1-t)Z(u)-O),\qquad h=(u-1,\,Z(t)-y).
+\]
+Expand vector entries in coordinate order, so $g$ has length five
+and $h$ length three. In a dot product with $h$ only the first
+three entries of the other vector are used. For any five functions
+$F$ of a vertex state, write $F_v=F(t_v,a_v)$. Then
+\begin{equation}\label{eq:cancel}
+ \sum_{v\to w}(g\cdot F_v+h\cdot F_w)=0 .
+\end{equation}
+Indeed at vertex $v$ the first coordinate cancels by
+$d_v^+t_v=d_v^-(1-t_v)$. The next two sum to
+$\sum_{i\in N(v)}z_i-d_v a_v=0$. The last two contribute
+$(1-t_v)d_v O_v-d_v^+O_v=0$. Cancellation is vertex by vertex,
+so it holds also with $F_v/d_v$ in place of $F_v$.
+
+Take the two lists $R,U$ of five polynomials in
+Appendix~\ref{app:data} and put
+\begin{align}
+ r&=1-\pi(Z(t))+g\cdot R_v,\qquad
+ s=1-\pi(Z(u))+h\cdot R_w,\notag\\
+ P&=\mu+g\cdot U_v+h\cdot U_w,\qquad
+ \mu=\frac{5370117243}{5000000000}.
+ \label{eq:local}
+\end{align}
+For the local comparison we allow all states in
+\[
+ \D=\{(t,I,O;u,y):0\le t,u\le1,\ I\in t\T,\ O\in(1-t)\T,\ y\in\T\},
+ \qquad a=I+O.
+\]
+Let $C^{(0)}$ denote \eqref{eq:cost} with $\epsilon=0$. Define
+\begin{equation}\label{eq:eps}
+ \xi=(\tau,\tau Z(0),(1-\tau)Z(\tau);1,Z(0)),\qquad
+ \epsilon=\frac{1}{1+\tau}
+ \left.\left(\frac{P^3}{rs}-C^{(0)}\right)\right|_{\xi}.
+\end{equation}
+This rational adjustment has magnitude less than $10^{-8}$.
+
+\begin{lemma}\label{lem:local}
+Throughout $\T$ the prices satisfy $|\pi(x)|<1$, and on $\T^2$
+we have $0<W(x,y)<2$. For every state in $\D$,
+\begin{equation}\label{eq:compare}
+ C,r,s>0,\qquad Crs\ge P^3.
+\end{equation}
+With $W,\pi,R,U$ fixed as above, $\mu$ is the largest possible
+constant in \eqref{eq:local} for which \eqref{eq:compare} holds on $\D$.
+\end{lemma}
+
+The range bounds follow by checking the labels and using separate
+affinity. At $\xi$ the values $r,s,P$ are positive and
+$Crs=P^3$ by \eqref{eq:eps}. Increasing $\mu$ alone violates the
+comparison there. Section~\ref{sec:cert} proves the inequality on
+the whole domain. The state $\xi$ belongs to the local relaxation,
+which does not require realization by a graph.
+
+\subsection{The total masses}
+
+Let $p$ be the average of the barycentric coordinate vectors of all
+$z_v$. It is a probability vector in which every vertex has equal
+weight. Write $\boldsymbol\pi=(\pi(z^{(i)}))_{i=1}^3$ as a column
+and $\sigma=\boldsymbol\pi\tr p$. We have
+\[
+ \sum_{i,j}W_{ij}=n^2p\tr\W p,\qquad
+ \sum_{v\to w} P=\mu m,\qquad
+ \sum_{v\to w}\left(\frac r{d_v}+\frac s{d_w}\right)=n(1-\sigma).
+\]
+The first identity follows by interpolation, and the others follow
+from \eqref{eq:cancel}. Take real cube roots in \eqref{eq:compare}
+and sum before cubing, since $P$ may be negative. H\"older's
+inequality and the arithmetic--geometric mean inequality yield
+\begin{align*}
+ (\mu m)^3
+ &\le \left(\sum_{v\to w}Cd_vd_w\right)
+       \left(\sum_{v\to w}\frac r{d_v}\right)
+       \left(\sum_{v\to w}\frac s{d_w}\right)\\
+ &\le T(W)n^2(1-\sigma)^2/4 .
+\end{align*}
+In view of Lemma~\ref{lem:walk} and $|\sigma|<1$, this proves
+\begin{align}
+ \Gamma&=\max_{p\ge0,\,\one\tr p=1}
+ (1-\boldsymbol\pi\tr p)^2p\tr\W p,\label{eq:gamma}\\
+ (\mu m)^3&\le \Gamma n^4/4+124n^2\Delta m .\label{eq:cubic}
+\end{align}
+Here \eqref{eq:gamma} defines the constant. In \eqref{eq:cubic}
+one could subtract $(T^+(W)-T(W))n^2(1-\sigma)^2/4$ on the right.
+We use only its nonnegativity. For example, in $K_{2,k}$ with
+$k\ge4$ the two hubs send all arrows to the leaves and every pair
+of outgoing edges at one hub has the other as a common partner.
+Then $T^+=T$.
+
+\subsection{Exact evaluation of the maximum}
+
+Write $\pi_i=\pi(z^{(i)})$. The matrix with entries
+$1+\pi_i+\pi_j-\W_{ij}$ is positive definite, as checked by its
+three leading principal minors. In particular $\W$ is negative
+definite on $\one^\perp$. At fixed $\sigma$ the two affine constraints
+on $p$ give the line $b+\mathbb R v$ where
+\[
+ v=(\pi_2-\pi_3,\pi_3-\pi_1,\pi_1-\pi_2)\tr,\qquad
+ b=(a,0,1-a)\tr,\qquad a=\frac{\sigma-\pi_3}{\pi_1-\pi_3}.
+\]
+Ignoring nonnegativity temporarily, the maximum along this line is
+attained at
+\[
+ p(\sigma)=b-v\frac{v\tr\W b}{v\tr\W v},\qquad
+ Q(\sigma)=p(\sigma)\tr\W p(\sigma)=q_0+q_1\sigma+q_2\sigma^2 .
+\]
+The derivative of $(1-\sigma)^2Q(\sigma)$ is $(1-\sigma)E(\sigma)$,
+where
+\[
+ E(\sigma)=-4q_2\sigma^2+(2q_2-3q_1)\sigma+q_1-2q_0 .
+\]
+For $\ell=\min_i\pi_i$, $h=\max_i\pi_i$ and $\eta=10^{-4}$,
+rational substitution gives
+\[
+ \ell<0<\eta<h<1,\quad q_1>0,\quad q_2<0,\quad
+ E(0)>0,\quad E(\eta)<0,\quad E(h)<0.
+\]
+Thus the smaller root $\sigma_*$ lies in $(0,\eta)$ and the other
+root exceeds $h$. The maximum on $[\ell,h]$ occurs at $\sigma_*$.
+Both $p(0)$ and $p(\eta)$ are strictly positive coordinatewise,
+so their affine interpolation gives a feasible $p(\sigma_*)$. Hence
+\[
+ \Gamma=(1-\sigma_*)^2 Q(\sigma_*),\qquad
+ 0.99999999090777342751\le\Gamma<0.99999999090777342752 .
+\]
+For clarity, the routine \texttt{aggregate} bisects $[0,\eta]$
+115 times using the sign of $E$. For the resulting bracket $[l,u]$
+it uses the bounds
+\[
+ (1-u)^2(q_0+q_1l+q_2u^2)\le\Gamma\le
+ (1-l)^2(q_0+q_1u+q_2l^2).
+\]
+The factor containing the $q_i$ in the lower bound is positive by direct substitution.
+Comparing these bounds with $4\mu^3$ times the cubes of the two
+decimal endpoints in Theorem~\ref{thm:upper} gives its strict enclosure.
+
+
+\section{Proof of the local comparison}\label{sec:cert}
+
+This section gives the finite certificate for Lemma~\ref{lem:local}.
+The key is to interpolate the four quantities separately. Directly
+expanding $Crs-P^3$ would raise the degrees and obscure a useful
+convexity property. Indeed the region
+\[
+ \mathcal K=\{(C,r,s,P): C,r,s>0,\ P\le(Crs)^{1/3}\}
+\]
+is convex by H\"older's inequality applied with the convex weights.
+We use this first to reduce the number of variables and then to
+pass from polynomial coefficients to every point in the domain.
+
+\subsection{A cover by products of tetrahedra}
+
+Express $I,O$ as sums of labels with nonnegative masses $I_k,O_k$
+of totals $t,1-t$. Fix $t$, the three masses $b_k=I_k+O_k$ and
+the head $(u,y)$. Since $a$ stays fixed, the quadruple is affine
+in the split $0\le I_k\le b_k$. If two indices are strictly between
+their bounds, move incoming mass from one to the other in both
+directions until a bound is met. The starting point is a convex
+combination of the two resulting points. Iterating reduces the test
+to splits with at most one label shared between incoming and outgoing
+mass.
+
+Choose the shared index in three ways, arbitrarily if none is shared.
+Assign each of the other two indices exclusively to either side.
+There are four allowed incidences, each a choice of label and side.
+Their unit masses span a tetrahedron. We cut it at $t=\tau$ to
+make $Z(t)$ affine on each piece.
+
+For the lower piece let $V_1,\ldots,V_a$ denote the pure outgoing
+vertices and $W_1,\ldots,W_b$ the pure incoming vertices, with
+$a+b=4$. Put $x=\tau$. Form an $a$ by $b+1$ array
+\[
+ B_{i0}=V_i,\qquad B_{ij}=(1-x)V_i+xW_j\quad(1\le j\le b).
+\]
+Every path from the upper left to the lower right with unit right
+or down steps visits four entries. Take their convex hull.
+To see coverage, partition the unit interval into columns of
+lengths $1-t/x$ followed by the prescribed incoming masses divided
+by $x$. For the row cuts one must account for the fact that the
+coefficient of $V_i$ drops from $1$ to $1-x$ after column zero.
+Give the first column density $1$ and the others density $1-x$.
+The integral is $1-t$. Partition the interval into consecutive
+rows whose integrals are the prescribed outgoing masses.
+Use ordinary lengths of the intersections as coefficients of the
+array entries. The contribution to $V_i$ is the weighted length
+of row $i$, exactly its prescribed outgoing mass. The contributions
+to the $W_j$ are $x$ times their column lengths, as required. The intersections
+of positive length lie on a monotone path, completed by zero
+coefficients in case of ties. This proves coverage, including zero
+masses. For the upper piece interchange incoming and outgoing,
+replace $t$ by $1-t$ and put $x=1-\tau$.
+
+For each shared index the four assignments have row counts
+$1,2,2,3$. Summing $\binom{3}{a-1}$ gives ten paths on the
+lower piece and equally many on the upper piece. This yields 60 tail tetrahedra.
+For the head, split $[0,1]\times\T$ at $u=\tau$. In each prism use
+a two by three array, with rows at the interval endpoints and
+columns at the labels. Here the row and column marginals are
+independent coordinates, so the intersection lengths of the two ordered interval partitions give
+three tetrahedra per prism. The cover thus has $60\cdot6=360$
+products.
+
+\subsection{Bernstein coefficients and subdivision}
+
+On each product, $Z(t),Z(u)$ are affine on their respective factors.
+In \eqref{eq:cost} multiplication by $1+t$ cancels the denominator.
+The entries of $g,h$ are separately affine, and $R,U$ have degree at
+most two on their own factor. Consequently each of $C,r,s,P$ has
+degree at most three on each tetrahedron separately.
+
+For barycentric coordinates $x_0,\ldots,x_3$ use the twenty cubics
+\[
+ B_k(x)=3!\prod_{i=0}^3\frac{x_i^{k_i}}{k_i!},
+ \qquad k_i\ge0,\qquad \sum_{i=0}^3 k_i=3 .
+\]
+They span all polynomials of degree at most three on the simplex
+by homogenization with $\sum x_i=1$. Their products on the two
+factors are nonnegative and sum to one. Thus it suffices that all
+400 coefficient quadruples, called controls, belong to $\mathcal K$.
+The routine \texttt{inverse} reduces the evaluation matrix at
+$x=k/3$ to the identity over the rationals, carrying along the
+inverse. Applying it in both factors recovers the controls exactly.
+
+If a test fails, bisect an edge $ij$ in one factor. Index each
+control there by the sorted triple with $k_i$ copies of $i$. In
+the child replacing $i$ by the midpoint, a control with $b$ copies
+of $i$ becomes
+\[
+ 2^{-b}\sum_{a=0}^b\binom ba Q_a ,
+\]
+where $Q_a$ replaces $a$ such copies by $j$. Indeed, use the
+symmetric trilinear form taking the given control values on basis
+triples. Its diagonal is the Bernstein expansion, and multilinearity
+gives this formula. The other child interchanges $i,j$. Together
+they cover the parent, according to which of $x_i,x_j$ is larger.
+
+\subsection{One-sided integer tests}
+
+The routine \texttt{certify\_pair} stores lower bounds on
+$C,r,s,-P$ in units of $10^{-14}$. It rounds down initially and at
+each average, valid because all subdivision weights are nonnegative.
+For the four stored integers $A,B,D,F$ it suffices to check
+\[
+ A,B,D>0,\qquad ABD+F^3\ge0 .
+\]
+Monotonicity of the real cube justifies the sign convention even
+when $P<0$. An initial control equal over the rationals to the
+entire quadruple at $\xi$ is accepted by \eqref{eq:eps}. Only
+unchanged controls retain this status. All new averages use the
+rounded lower bounds, including those of a control at equality.
+
+The routine selects a failing control of least integer slack, using
+$-10^{48}$ for failed positivity. Among pairs of distinct indices in
+either triple it chooses one maximizing the sum of the slacks after
+changing a single occurrence in either direction. This choice affects
+only the subdivision order. A failing vertex or an unresolved test
+at depth 90 stops the verification with an error. Both children
+must pass. The cumulative counts are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Initial products & Accepted leaves & Greatest depth & Initial equality controls\\
+\midrule
+60&47\,800&35&6\\
+120&80\,151&38&6\\
+180&107\,090&38&6\\
+240&129\,930&38&12\\
+300&156\,221&38&12\\
+360&171\,509&38&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+This exhausts the cover and proves Lemma~\ref{lem:local}.
+The accompanying \texttt{verify.py} also recomputes eight children
+by fresh interpolation to check the indexing and rounding. The
+finite arithmetic is computer-assisted. The domain reduction,
+graph arguments and asymptotic deductions are proved here.
+
+\section{The linear remainder}\label{sec:degree}
+
+The error in \eqref{eq:cubic} depends on the maximum degree. We
+recall the degree reduction behind the argument of \cite{FNV} and
+give details to keep the dependence on the order uniform.
+
+\begin{lemma}\label{lem:degree}
+If a $C_6$-free graph on $n$ vertices has minimum degree $\delta>4$,
+then $\Delta(\delta-4)^2\le64n$.
+\end{lemma}
+\begin{proof}
+In a maximum cut every vertex keeps at least half its degree across
+the cut, by considering a move of that vertex. In the resulting
+bipartite graph two squares sharing an edge share a second edge,
+since otherwise the two complementary detours form a six-cycle.
+
+Group the square edges into edge-disjoint blocks $K_{2,k}$ as follows.
+Take two hubs with $k\ge3$ common neighbors and include all their
+common neighbors as leaves. Through any edge of this block choose
+two squares with different other leaves. A square through the edge
+using a different second hub would have to share a second edge
+with each square, forcing two different choices of its one other
+leaf. Hence every square meeting the block in an edge lies inside
+it. Remove its edges and repeat. Any remaining squares are edge
+disjoint, since two sharing adjacent edges give three common
+neighbors for one pair. Treat each as a $K_{2,2}$.
+
+At one leaf of each block keep both edges. At the remaining leaves
+keep one each, dividing them as evenly as possible between the
+hubs. Keep all edges outside the blocks. Each vertex again retains
+at least half its degree and every square has disappeared. In this
+bipartite graph of girth at least eight, nonbacktracking walks of
+length three from a given vertex have distinct ends, since two
+different simple paths would yield a cycle of length at most six.
+Start at a vertex of original degree $\Delta$. Counting ends gives
+$n\ge(\Delta/4)(\delta/4-1)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+In a graph of order $n_0$ choose an induced subgraph maximizing
+$e(H)-C_*|V(H)|^{4/3}$. We may assume the maximum is positive.
+Write $n,m$ for its order and size. Comparison with every single
+vertex deletion gives
+\[
+ \delta\ge C_*\big(n^{4/3}-(n-1)^{4/3}\big)\ge C_*n^{1/3}.
+\]
+For sufficiently large $n$, Lemma~\ref{lem:degree} gives
+$\Delta=O(n^{1/3})$ and $m=O(n^{4/3})$. There are no isolates.
+By \eqref{eq:cubic},
+\[
+ m^3-C_*^3n^4\le 124\mu^{-3}n^2\Delta m=O(n^{11/3}).
+\]
+Factoring the difference of cubes gives $m-C_*n^{4/3}=O(n)$,
+as the quadratic factor is at least $C_*^2n^{8/3}$. Bounded orders
+are covered by increasing the absolute constant. The original
+excess is at most this maximum, hence is $O(n_0)$.
+\end{proof}
+
+\section{Optimality among lifts}\label{sec:lifts}
+
+We first prove the mixing estimate needed to average over pairs of
+fibers. We then treat hypothesis (ii) of Theorem~\ref{thm:lift}.
+This order is useful because the second moment pays for discarding
+all pairs of copies with small codegree. For (i) the same argument
+will apply to the small fibers alone.
+
+\subsection{Mixing forced by the forbidden cycles}
+
+\begin{lemma}\label{lem:mix}
+For the adjacency matrix $A$ of an admissible base and $d=N^{1/3}$,
+uniformly over subsets $S,T$ of its vertices,
+\begin{equation}\label{eq:mix}
+ \one_S\tr A\one_T=d|S||T|/N+o(Nd).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A nonbacktracking three-step walk is simple by triangle exclusion.
+Two distinct such paths with the same ordered endpoints would give
+a six-cycle if their interiors were disjoint, a square if they shared
+an interior vertex in the same position, and a triangle if shared
+in opposite positions. Thus the matrix counting these walks has
+entries zero or one. Its total is $(1+o(1))Nd^3=(1+o(1))N^2$ by
+uniformity of the degrees. There are $O(Nd^2)$ walks with an
+immediate reversal. Consequently
+\[
+ \sum_{i,j}|(A^3)_{ij}-1|=o(N^2).
+\]
+For $\one\tr h=0$ and $\|h\|_\infty\le1$, this implies
+$\|A^3h\|_1=o(N^2)$, while $\|Ah\|_\infty=O(d)$. By symmetry,
+\[
+ \|A^2h\|_2^2=\langle Ah,A^3h\rangle=o(dN^2),\qquad
+ \|Ah\|_2^2\le\sqrt N\,\|A^2h\|_2=o(Nd^2).
+\]
+Use $h=\one_T-(|T|/N)\one$, apply Cauchy--Schwarz against $\one_S$,
+and use $A\one=(1+o(1))d\one$ coordinatewise.
+\end{proof}
+
+\subsection{Edges over a single base edge}
+
+Assume $n=O(N)$ and $\sum_i s_i^2=o(N^{4/3})$. For every pair in
+one fiber with fewer than four common neighbors in $H$, delete both
+edges to each common neighbor. Use the original neighborhoods for
+all decisions. This removes at most $6\sum_i\binom{s_i}{2}=o(N^{4/3})$
+edges. In the surviving bipartite graph over a base edge, the two
+ends of every two-edge path are heavy in the original $H$.
+
+There can be no path $xyzw$ on four distinct vertices in this
+bipartite graph. Otherwise choose a common neighbor $a$ of $x,z$
+outside $\{y,w\}$ and a common neighbor $b$ of $y,w$ outside
+$\{x,z,a\}$. Then $xybwzax$ is a six-cycle in $H$. Nor can one
+vertex have three neighbors in the other fiber. Those neighbors are
+pairwise heavy, and for their three pairs we can successively choose
+distinct common neighbors. All lie outside the fiber of the three
+vertices. Alternating the vertices with the chosen neighbors gives
+a six-cycle.
+
+Every nontrivial component is therefore an edge or a two-edge star.
+The maximum degree is two and each component has at most two edges
+per three vertices. For sizes $z,t$ the number of edges is at most
+\begin{equation}\label{eq:k}
+ k(z,t)=\min\{2\min(z,t),\lfloor 2(z+t)/3\rfloor\}.
+\end{equation}
+For instance, two doubled vertices can support at most two surviving
+edges between their fibers, the same allowance as for a doubled
+vertex next to a singleton.
+
+\subsection{Removing the size cutoff}
+
+To apply Lemma~\ref{lem:mix} with finitely many classes, cap all
+sizes at $2R$ for a fixed positive integer $R$. If the smaller size
+is at most $R$, capping does not change \eqref{eq:k}, since any
+size reduced is still at least twice the smaller one. Otherwise
+the loss is at most twice the smaller size. Put
+$S_j=\{i:s_i\ge j\}$. Theorem~\ref{thm:upper} gives
+$e(G_N[S_j])=O((n/j)^{4/3})$ since $|S_j|\le n/j$. Summing the
+loss by levels gives at most
+\[
+ 2R\,e(G_N[S_{R+1}])+2\sum_{j>R}e(G_N[S_j])
+ =O(n^{4/3}R^{-1/3}).
+\]
+
+Let $Z,Z'$ be independent draws from the empirical distribution
+of the capped sizes, and write $s=\E Z$, $p=\Pr(Z\ge2)$.
+For fixed $R$, sum \eqref{eq:mix} over all ordered pairs of size
+classes with weights \eqref{eq:k} and divide by two. We obtain
+\begin{equation}\label{eq:mean}
+ e(H)\le \tfrac12 N^{4/3}\E k(Z,Z')+
+ O(n^{4/3}R^{-1/3})+o_R(N^{4/3}).
+\end{equation}
+Here $o_R$ refers to the limit $N\to\infty$ at fixed $R$.
+
+We have $k(1,1)=1$, $k(1,t)\le2$ and $k(z,t)\le z+t-2$ when
+$z,t\ge2$. The last bound follows directly for sums four and five
+and from $2(z+t)/3\le z+t-2$ thereafter. Independence gives
+\begin{align*}
+ \E k(Z,Z')&\le(1-p)^2+4p(1-p)+2p(s-1)=1+2ps-3p^2,\\
+ \E k(Z,Z')&\le 4s/3 .
+\end{align*}
+For $1\le s\le3/2$ the first quadratic increases up to
+$p=s/3\ge s-1$. Using $p\le s-1=x$ yields
+\[
+ \frac{\E k(Z,Z')}{2s^{4/3}}\le
+ f(x):=\frac{1+2x-x^2}{2(1+x)^{4/3}},\qquad
+ f'(x)=\frac{1-4x-x^2}{3(1+x)^{7/3}} .
+\]
+The maximum is $f(\sqrt5-2)=L_*$. For $3/2\le s\le2$ the
+unconstrained maximum of the quadratic gives the bound
+$(1+s^2/3)/(2s^{4/3})$. This decreases for $s^2<6$ and starts
+at $f(1/2)$. For $s\ge2$ the second bound gives at most
+$2/(3\sqrt[3]2)<0.533<L_*$. Since $Ns\le n$, taking the limsup
+in \eqref{eq:mean} after division by $n^{4/3}$ and then letting
+$R\to\infty$ proves part (ii).
+
+\subsection{Concentrated fibers}
+
+Assume only $N\le n\le9N$. Theorem~\ref{thm:upper} implies that
+in a $C_6$-free graph the number of edges across disjoint sets of
+sizes $a\le b$ is $O(a^{1/3}b)$. Indeed, for $a>0$ sample $a$
+vertices uniformly from the larger set. An expected fraction $a/b$
+of the cross edges remains on $2a$ vertices. The zero case is
+immediate. Including internal edges, any set of $q$ vertices in
+$H$ meets $O(nq^{1/3})$ edges.
+
+Fix an integer $k\ge1$. Among the $k$ disjoint intervals
+\[
+ (N^{\alpha/2},N^\alpha],\qquad
+ \alpha=2^{-2},2^{-3},\ldots,2^{-(k+1)},
+\]
+one contains fiber sizes whose total, counting multiplicities, is
+at most $n/k$. Set $\beta=\alpha/2$ for that interval. Call fibers
+of size at most $N^\beta$ small and those above $N^\alpha$ large.
+Write $n_s,n_b$ for their respective total sizes. Edges meeting
+the intermediate fibers number $O(n^{4/3}k^{-1/3})$ with an absolute
+constant.
+
+A large fiber of size $v$ has access to at most
+$D_0=O(N^{1/3+\beta})$ small vertices by the base degree bound.
+The estimate for disjoint sets, allowing either size to be the
+smaller, bounds the small-to-large edge count by a constant times
+\[
+ \sum_{v>N^\alpha}(D_0v^{1/3}+D_0^{1/3}v)
+ \le D_0 N^{-2\alpha/3}n+D_0^{1/3}n=o_k(N^{4/3}).
+\]
+The sum counts fibers with multiplicity. The two exponents are
+$4/3-\alpha/6$ and $10/9+\alpha/6$, both below $4/3$ for each
+of the finitely many choices at fixed $k$.
+
+At most $nN^{-\beta}=o_k(N)$ base vertices lack a small fiber.
+Add a single isolated preimage for each such vertex to the graph
+on the small fibers. This restores surjectivity with order
+$n_s+o_k(N)$ and second moment $O(N^{1+\beta})=o(N^{4/3})$.
+Part (ii) applies. For the graph on the large fibers use
+Theorem~\ref{thm:upper}, including its linear remainder. With
+$p=n_s/n$ and $n_b/n\le1-p$, we get
+\[
+ \frac{e(H)}{n^{4/3}}\le
+ L_*p^{4/3}+C_*(1-p)^{4/3}+O(k^{-1/3})+o_k(1).
+\]
+Surjectivity gives $p\ge1/9-o_k(1)$. The displayed function of
+$p$ is convex. At $1$ it equals $L_*$ and at $1/9$ it is strictly
+smaller because
+\[
+ L_*(9^{4/3}-1)>0.533(9\cdot2.08-1)>16(0.59)>16C_* .
+\]
+Take the limsup for fixed $k$ and then let $k$ tend to infinity.
+This proves part (i).
+
+\subsection{Attainment and existence of bases}
+
+Select $\lfloor xN\rfloor$ base vertices, $0<x<1$, and add one
+clone to each as in \cite[Section~2]{FNV}. Retain every original
+edge. For each base edge with a selected endpoint add one edge
+from a clone of a selected endpoint to the other original. Choose
+just one end when both are selected.
+
+A six-cycle would project to a closed walk of length six. The only
+possible cycle in its support would have length five, and one
+additional edge cannot preserve even degrees in the traversal
+multigraph of a five-cycle. Hence the support is a tree with at
+most three edges, each traversed at least twice. In a star,
+including the cases of one or two edges, the center would occur
+three times in the cyclic sequence, despite having at most two
+preimages. In a three-edge path each edge is traversed twice.
+The two traversals of the middle edge are separated on each side
+by a trip to a leaf and back. A simple lifted cycle would then
+require two disjoint edges between the middle fibers, whereas
+the two available edges, when present, share a vertex.
+
+Applying \eqref{eq:mix} to the unselected vertices shows that
+$\tfrac12(2x-x^2+o(1))N^{4/3}$ edges are added. The normalized
+size tends to $f(x)$. Taking $x=\sqrt5-2$ gives the asserted order
+ratio and coefficient, completing the proof of Theorem~\ref{thm:lift}.
+
+The polarity graphs used in \cite[Section~2]{FNV} are admissible.
+Their order is $q^3+q^2+q+1$ and each degree is $q$ or $q+1$,
+since deleting self-incidences costs at most one neighbor.
+For a self-contained existence proof we give an affine construction. Let $q=2^{2j+1}$, $r=2^j$, and join
+distinct triples $(a,b,c),(x,y,z)$ over $\mathbb F_q$ if
+\[
+ b+z^r=ax^r,\qquad y+c^r=xa^r .
+\]
+The rule is symmetric. For each $x$ there is exactly one pair
+$y,z$ since the Frobenius powers $r,2r$ are inverse. Removing
+self-incidences gives degree $q$ or $q-1$ on $q^3$ vertices.
+
+Take two copies with all incidences between them, now allowing
+self-incidences across copies. Relabel the second copy by
+$(u,v,w)=(x^r,z^r,y^{2r})$. The equations become
+\[
+ b+v=au,\qquad c+w=au^2 .
+\]
+Two distinct left neighbors of a right vertex have different first
+coordinates. Subtracting their equations determines $u$ and then
+$v,w$, excluding squares. In a six-cycle the three right slopes
+$u_i$ are distinct, since two right vertices sharing a left neighbor
+must have distinct slopes. Subtracting at consecutive left vertices
+and telescoping gives, with cyclic indices,
+\[
+ \sum_{i=1}^3(a_i-a_{i+1})(1,u_i,u_i^2)=0 .
+\]
+This contradicts the Vandermonde determinant. A square or hexagon
+in the simple graph would lift by alternating copies, and a triangle
+would lift to a simple six-cycle by traversing it twice. Thus the
+bases are admissible.
+
+
+\section{What the endpoint constraints leave open}\label{sec:limits}
+
+The four-class example of \cite{Degree} has density $0.58364$.
+We describe the same relaxation in matrix form and give rational
+data with a slightly higher density.
+The equality in Lemma~\ref{lem:local} concerns one local comparison.
+To illustrate the remaining freedom, consider a relaxation that
+keeps the constraints for $T$ in \eqref{eq:walk} and drops the
+lower-order error. It forgets which pairs have common partners.
+
+Give finitely many types positive vertex proportions $p_i$ with
+$\sum_i p_i=1$ and directed edge masses $F_{ij}\ge0$ in units
+of $n^{4/3}$. Put $A=F+F\tr$, $D=\operatorname{diag}(1/p_i)$,
+and assume that $A$ has positive row sums. In the homogeneous
+model each vertex of type $i$ has normalized degree
+$\sum_j A_{ij}/p_i$ and the same incident proportions. For
+symmetric weights the difference between the pair allowance and
+the three-step sum is $\langle M,W\rangle/2$, with the entrywise
+inner product and
+\[
+ M=2pp\tr-ADADA-FDFDA-ADF\tr DF\tr .
+\]
+Indeed the middle arrow contributes $ADFDA$, and doubling incoming
+first steps adds $FDFDA$. Adding both transposes gives the three
+terms subtracted above. Thus $M\ge0$ entrywise suffices for every
+nonnegative symmetric test.
+
+For example, take the following integer data, scaled by $10^{-13}$:
+{\small
+\begin{align*}
+ 10^{13}p\tr&=(2875352721413,1498747835534,2202061671791,3423837771262),\\
+ 10^{13}F&=\begin{pmatrix}
+ 0&196002243323&905371003261&1865375509722\\
+ 0&0&474657347950&973312409097\\
+ 0&0&0&1421922928010\\
+ 0&0&0&0
+ \end{pmatrix}.
+\end{align*}}
+Direct rational substitution, also performed in \texttt{block\_checks},
+gives $M_{ij}>0$ for all entries, normalized degrees greater than
+one and $\sum_{i,j}F_{ij}=0.5836641441363$. Splitting types in
+arbitrary positive proportions and distributing each edge mass by
+the product of the endpoint proportions preserves feasibility.
+At intermediate indices one proportion cancels against the inverse
+mass and the other sums to one, so each new entry of $M$ is the
+old one times the two endpoint proportions.
+
+This density is feasible for the stated relaxation. It supplies
+neither a graph construction nor an upper bound on the optimum
+of that relaxation. A further improvement could exploit the
+difference between $T^+$ and $T$, or impose compatibility between
+local states and total label masses.
+
+\appendix
+\section{Rational data for the local inequality}\label{app:data}
+
+Every integer in the following tables is to be divided by $10^{10}$.
+The constant term of the kernel is $w_0+\epsilon$, with $\epsilon$
+given by \eqref{eq:eps}. In the accompanying program the first ten
+entries of \texttt{RAW} are $\mu,w_0,\ldots,w_5,d_0,d_1,d_2$.
+The remaining entries give $R_1,\ldots,R_5,U_1,\ldots,U_5$ in
+that order. Put $q=Z(t)_2$. For $a=(a_1,a_2)$ the common basis is
+\[
+ (\phi_1,\ldots,\phi_{14})=
+ (1,t,q,a_1,a_2,t^2,tq,ta_1,ta_2,qa_1,qa_2,a_1^2,a_1a_2,a_2^2).
+\]
+Each column in the two longer tables specifies one polynomial.
+For example, the coefficient of $t$ in $R_1$ is $2261456165/10^{10}$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$\mu$ & $w_0$ & $w_1$ & $w_2$ & $w_3$\\
+10740234486 & 10426785435 & 2796902874 & -1379806517 & -4798337475\\
+\midrule
+$w_4$ & $w_5$ & $d_0$ & $d_1$ & $d_2$\\
+214975202 & -1390147503 & 256972607 & 2578595055 & -1696543495\\
+\bottomrule\end{tabular}
+\par\medskip\begin{tabular}{crrrrr}\toprule
+Basis & $R_1$ & $R_2$ & $R_3$ & $R_4$ & $R_5$\\
+\midrule
+$1$ & -3596556377 & -5010437687 & 698006041 & 2309393065 & -408967066\\
+$t$ & 2261456165 & -2926763420 & 499968203 & 1590171229 & -691692009\\
+$q$ & -2086353286 & -352837927 & 2077858076 & 1236109598 & -356185499\\
+$a_1$ & 2810260746 & 1741235129 & -525520686 & -445379525 & -1967294247\\
+$a_2$ & 919476097 & -424846381 & 1033548957 & -604216547 & 286561894\\
+$t^2$ & -318210338 & 2362980983 & 241132614 & 1107793835 & -623087708\\
+$tq$ & 3104071651 & 154834648 & -1743474975 & 1338165812 & -710460241\\
+$ta_1$ & -1419612379 & -3586107040 & 1153324748 & -1337021641 & 586994181\\
+$ta_2$ & 306613711 & 484211241 & 750774345 & 72643598 & -293747705\\
+$qa_1$ & 203410739 & 1036683356 & 378271442 & 481765689 & 1791485602\\
+$qa_2$ & -284510412 & 37657957 & -860856967 & 234510343 & -608354137\\
+$a_1^2$ & -1490723700 & -67070312 & -4507784913 & 629729196 & 1224845457\\
+$a_1a_2$ & 211444137 & 63828606 & 923532918 & 109224868 & -2762494763\\
+$a_2^2$ & 1373755548 & 2072552931 & -713803359 & 270268351 & 519273097\\
+\bottomrule\end{tabular}
+\par\medskip\begin{tabular}{crrrrr}\toprule
+Basis & $U_1$ & $U_2$ & $U_3$ & $U_4$ & $U_5$\\
+\midrule
+$1$ & 1077447209 & -3070856255 & 215906641 & 2269914456 & -115318155\\
+$t$ & -2002510324 & -1063886458 & -375154598 & 1537800222 & 1404452787\\
+$q$ & -1357719144 & -218395790 & 950434512 & 261827535 & 822755289\\
+$a_1$ & 4579224636 & 2184409943 & 200152791 & -983561639 & -1783097577\\
+$a_2$ & -258839211 & -345250859 & 1805817552 & -207953943 & -774237415\\
+$t^2$ & -1705498313 & -92359799 & 677470148 & 981478899 & -732859435\\
+$tq$ & 1188859897 & -245238241 & -72451584 & 1310978435 & -2928855762\\
+$ta_1$ & 618628914 & -886527855 & 543411802 & 938662470 & 1598100246\\
+$ta_2$ & 2647960858 & 834530612 & -316710309 & -36538594 & -360035328\\
+$qa_1$ & -1039023321 & -45524772 & -304141174 & -301583284 & 1263906837\\
+$qa_2$ & -96172959 & -143891280 & -383632699 & -296958707 & -1043809310\\
+$a_1^2$ & -1275383514 & -298411372 & -1330798781 & 128728786 & -34821980\\
+$a_1a_2$ & -1226739136 & -312488063 & -347363366 & 360089671 & -151655908\\
+$a_2^2$ & -233143708 & 839632619 & -392674499 & 64838934 & 241071522\\
+\bottomrule\end{tabular}
+\end{center}
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{DIMS}
+S.~Das, S.~S.~Islam, A.~Mohapatra and S.~Sen,
+An improved upper bound for the Tur\'an number of the hexagon,
+\href{https://arxiv.org/abs/2609.10003}{arXiv:2609.10003} (2026).
+
+\bibitem{FNV}
+Z.~F\"uredi, A.~Naor and J.~Verstra\"ete,
+\href{https://doi.org/10.1016/j.aim.2005.04.011}{On the Tur\'an number for the hexagon},
+\emph{Adv. Math.} \textbf{203} (2006), no.~2, 476--496.
+
+\bibitem{Weighted}
+Unknowns,
+\href{https://github.com/adamthuvesen/unknowns/blob/main/bounds/hexagon/weighted.pdf}{Weighted paths in hexagon-free graphs},
+preprint, December 24, 2026.
+
+\bibitem{Degree}
+Unknowns,
+\href{https://github.com/adamthuvesen/unknowns/blob/main/bounds/degree/degree.pdf}{Degrees and weighted paths in hexagon-free graphs},
+preprint, December 27, 2026.
+\end{thebibliography}
+\end{document}

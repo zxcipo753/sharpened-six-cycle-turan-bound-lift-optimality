@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the authors and the accompanying preprint when using this verification software."
+title: "The Turán number of the hexagon and optimality of partial duplication"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+repository-code: "https://github.com/zxcipo753/sharpened-six-cycle-turan-bound-lift-optimality"
+date-released: "2026-12-28"
+version: "1.0.0"
+keywords:
+  - extremal graph theory
+  - Turán numbers
+  - six-cycles
+  - partial duplication
+  - exact arithmetic
