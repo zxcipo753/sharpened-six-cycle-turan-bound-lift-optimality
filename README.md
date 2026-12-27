@@ -41,3 +41,7 @@ The verifier requires **Python >= 3.9** and uses only the standard library. Keep
 - The domain cover, combinatorial inequalities, degree reduction, mixing, limiting arguments and construction are mathematical proofs in the paper. The finite graph examples are diagnostics only.
 
 The checksums cover the six other files in this directory. Citation metadata for the software is in [CITATION.cff](CITATION.cff).
+
+## Lean 4 companion archive (partial formalization)
+
+Version `1.0.1` adds the Stage-1 Lean 4 companion archive `ex-c6-lean4-v101.tar.gz`, verified across four independent kernel gates without custom axioms (29 audited root declarations: 26 unconditional core lemmas/enclosures and 3 conditional on the explicit hypothesis `Hexagon.Score.Comparison`; see `SCOPE.md` inside the archive). The finite Python arithmetic certificate (`verify.py`) remains outside the Lean kernel.

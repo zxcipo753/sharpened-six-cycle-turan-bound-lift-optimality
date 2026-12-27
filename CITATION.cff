@@ -12,7 +12,7 @@ authors:
     orcid: "https://orcid.org/0009-0009-2486-2485"
 repository-code: "https://github.com/zxcipo753/sharpened-six-cycle-turan-bound-lift-optimality"
 date-released: "2026-12-28"
-version: "1.0.0"
+version: "1.0.1"
 keywords:
   - extremal graph theory
   - Turán numbers
